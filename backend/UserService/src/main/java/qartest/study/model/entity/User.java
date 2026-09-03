@@ -19,8 +19,8 @@ public class User {
     @Column(name = "firstName", nullable = false, length = 255)
     private String firstName;
 
-    @Column(name = "secondName", length = 255)
-    private String secondName;
+    @Column(name = "lastName", length = 255)
+    private String lastName;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
