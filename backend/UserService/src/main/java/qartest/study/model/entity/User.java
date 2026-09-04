@@ -16,10 +16,10 @@ public class User {
     @Column(name = "email", nullable = false, length = 255, unique = true)
     private String email;
 
-    @Column(name = "firstName", nullable = false, length = 255)
+    @Column(name = "first_name", nullable = false, length = 255)
     private String firstName;
 
-    @Column(name = "lastName", length = 255)
+    @Column(name = "last_name", length = 255)
     private String lastName;
 
     @Enumerated(EnumType.STRING)
@@ -30,18 +30,18 @@ public class User {
     private OffsetDateTime createdAt;
 
     @Column(name = "updated_at", nullable = false)
-    private OffsetDateTime updateAt;
+    private OffsetDateTime updatedAt;
 
     @PrePersist
     protected void onCreate(){
         OffsetDateTime data = OffsetDateTime.now();
         createdAt = data;
-        updateAt = data;
+        updatedAt = data;
     }
 
     @PreUpdate
     protected void onUpdate(){
-        updateAt = OffsetDateTime.now();
+        updatedAt = OffsetDateTime.now();
     }
 
 
